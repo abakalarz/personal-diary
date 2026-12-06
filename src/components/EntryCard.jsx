@@ -1,10 +1,10 @@
 import { formatDate } from "../utils/dates";
 
-function EntryCard({ entry }) {
+function EntryCard({ entry, onClick }) {
   return (
-    <div className="card bg-base-100 shadow">
+    <div className="card cursor-pointer bg-base-100 shadow" onClick={onClick}>
       <figure>
-        <img src={entry.imageUrl} alt={entry.title} className="h-48 w-full object-cover" />
+        <img src={entry.imageUrl} alt={entry.title} className="aspect-video w-full object-cover" />
       </figure>
       <div className="card-body">
         <p className="text-sm">{formatDate(entry.date)}</p>
