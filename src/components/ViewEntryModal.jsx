@@ -1,9 +1,16 @@
 import EntryDetails from "./EntryDetails";
 
-function ViewEntryModal({ entry, onClose }) {
+function ViewEntryModal({ entry, onClose, onDelete }) {
   // jeśli nie ma wybranego wpisu, nie pokazujemy nic
   if (entry === null) {
     return null;
+  }
+
+  function handleDeleteClick() {
+    const confirmed = window.confirm("Are you sure you want to delete this entry?");
+    if (confirmed) {
+      onDelete(entry);
+    }
   }
 
   return (
@@ -13,6 +20,11 @@ function ViewEntryModal({ entry, onClose }) {
           ✕
         </button>
         <EntryDetails entry={entry} />
+        <div className="modal-action">
+          <button className="btn btn-error" onClick={handleDeleteClick}>
+            Delete
+          </button>
+        </div>
       </div>
     </dialog>
   );

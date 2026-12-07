@@ -35,6 +35,15 @@ function App() {
     setIsAddOpen(false);
   }
 
+  function handleDelete(entry) {
+    setEntries(
+      entries.filter((currentEntry) => {
+        return currentEntry.id !== entry.id;
+      }),
+    );
+    setSelectedEntry(null);
+  }
+
   const existingDates = entries.map((entry) => entry.date);
 
   return (
@@ -46,7 +55,7 @@ function App() {
           <EntryList entries={entries} onSelect={handleSelectEntry} />
         </main>
       </div>
-      <ViewEntryModal entry={selectedEntry} onClose={handleCloseButton} />
+      <ViewEntryModal entry={selectedEntry} onClose={handleCloseButton} onDelete={handleDelete} />
       <AddEntryModal isOpen={isAddOpen} onClose={handleCloseAdd} onAdd={handleNewEntry} existingDates={existingDates} />
     </div>
   );
