@@ -1,14 +1,18 @@
-import { useState } from "react";
-import sampleEntries from "./data/sampleEntries";
+import { useState, useEffect } from "react";
+import { loadEntries, saveEntries } from "./utils/storage";
 import Header from "./components/Header";
 import EntryList from "./components/EntryList";
 import ViewEntryModal from "./components/ViewEntryModal";
 import AddEntryModal from "./components/AddEntryModal";
 
 function App() {
-  const [entries, setEntries] = useState(sampleEntries);
+  const [entries, setEntries] = useState(loadEntries);
   const [selectedEntry, setSelectedEntry] = useState(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
+
+  useEffect(() => {
+    saveEntries(entries);
+  }, [entries]);
 
   function handleSelectEntry(entry) {
     setSelectedEntry(entry);
