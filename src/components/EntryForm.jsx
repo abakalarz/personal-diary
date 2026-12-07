@@ -1,55 +1,57 @@
 import { useState } from "react";
 
 function EntryForm({ onAdd, existingDates }) {
-  const [title, setTitle] = useState("");
-  const [date, setDate] = useState("");
-  const [imageUrl, setImageUrl] = useState("");
-  const [content, setContent] = useState("");
+  const [formData, setFormData] = useState({
+    title: "",
+    date: "",
+    imageUrl: "",
+    content: "",
+  });
   const [error, setError] = useState("");
 
-  function handleTitleChange(event) {
-    setTitle(event.target.value);
+  function handleChange(event) {
+    setFormData((prev) => ({ ...prev, [event.target.name]: event.target.value }));
   }
 
   function handleDateChange(event) {
     const newDate = event.target.value;
     const year = newDate.split("-")[0];
+
     if (year.length > 4) {
       return;
     }
-    setDate(newDate);
-  }
 
-  function handleImageUrlChange(event) {
-    setImageUrl(event.target.value);
-  }
-
-  function handleContentChange(event) {
-    setContent(event.target.value);
+    setFormData((prev) => ({ ...prev, date: newDate }));
   }
 
   function handleSubmit(event) {
     event.preventDefault();
+    const imageUrl = formData.imageUrl.trim();
     setError("");
-    const fields = [title, date, imageUrl, content];
 
+    const fields = [formData.title, formData.date, formData.imageUrl, formData.content];
     if (fields.some((field) => field.trim() === "")) {
       setError("Please fill in all fields.");
       return;
     }
+    if (!(imageUrl.startsWith("http://") || imageUrl.startsWith("https://"))) {
+      setError("Please enter a valid image URL starting with http:// or https://");
+      return;
+    }
 
-    if (existingDates.includes(date)) {
+    if (existingDates.includes(formData.date)) {
       setError("You already have an entry for this day. Come back tomorrow!");
       return;
     }
 
     const newEntry = {
       id: Date.now(),
-      title: title,
-      date: date,
+      title: formData.title,
+      date: formData.date,
       imageUrl: imageUrl,
-      content: content,
+      content: formData.content,
     };
+
     onAdd(newEntry);
   }
 
@@ -57,24 +59,26 @@ function EntryForm({ onAdd, existingDates }) {
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <label className="flex flex-col gap-1">
         <span className="text-sm font-semibold">Title</span>
-        <input type="text" className="input w-full" value={title} onChange={handleTitleChange} />
+        <input type="text" name="title" className="input w-full" value={formData.title} onChange={handleChange} />
       </label>
 
       <label className="flex flex-col gap-1">
         <span className="text-sm font-semibold">Date</span>
-        <input type="date" className="input w-full" value={date} onChange={handleDateChange} />
+        <input type="date" name="date" className="input w-full" value={formData.date} onChange={handleDateChange} />
       </label>
 
       <label className="flex flex-col gap-1">
         <span className="text-sm font-semibold">Image URL</span>
-        <input type="text" className="input w-full" value={imageUrl} onChange={handleImageUrlChange} />
+        <input type="text" name="imageUrl" className="input w-full" value={formData.imageUrl} onChange={handleChange} />
       </label>
 
       <label className="flex flex-col gap-1">
         <span className="text-sm font-semibold">Content</span>
-        <textarea className="textarea h-32 w-full" value={content} onChange={handleContentChange} />
+        <textarea name="content" className="textarea h-32 w-full" value={formData.content} onChange={handleChange} />
       </label>
+
       {error !== "" && <p className="text-error">{error}</p>}
+
       <button type="submit" className="btn btn-primary">
         Save entry
       </button>
