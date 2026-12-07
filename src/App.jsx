@@ -5,8 +5,8 @@ import EntryList from "./components/EntryList";
 import ViewEntryModal from "./components/ViewEntryModal";
 import AddEntryModal from "./components/AddEntryModal";
 
-const App = () => {
-  const [entries] = useState(sampleEntries);
+function App() {
+  const [entries, setEntries] = useState(sampleEntries);
   const [selectedEntry, setSelectedEntry] = useState(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
 
@@ -26,6 +26,13 @@ const App = () => {
     setIsAddOpen(false);
   }
 
+  function handleNewEntry(newEntry) {
+    setEntries([...entries, newEntry]);
+    setIsAddOpen(false);
+  }
+
+  const existingDates = entries.map((entry) => entry.date);
+
   return (
     <div className="min-h-screen bg-base-200">
       <Header onAddClick={handleAddButton} />
@@ -36,9 +43,9 @@ const App = () => {
         </main>
       </div>
       <ViewEntryModal entry={selectedEntry} onClose={handleCloseButton} />
-      <AddEntryModal isOpen={isAddOpen} onClose={handleCloseAdd} />
+      <AddEntryModal isOpen={isAddOpen} onClose={handleCloseAdd} onAdd={handleNewEntry} existingDates={existingDates} />
     </div>
   );
-};
+}
 
 export default App;
