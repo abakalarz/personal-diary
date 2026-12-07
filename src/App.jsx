@@ -3,10 +3,12 @@ import sampleEntries from "./data/sampleEntries";
 import Header from "./components/Header";
 import EntryList from "./components/EntryList";
 import ViewEntryModal from "./components/ViewEntryModal";
+import AddEntryModal from "./components/AddEntryModal";
 
 const App = () => {
   const [entries] = useState(sampleEntries);
   const [selectedEntry, setSelectedEntry] = useState(null);
+  const [isAddOpen, setIsAddOpen] = useState(false);
 
   function handleSelectEntry(entry) {
     setSelectedEntry(entry);
@@ -16,13 +18,25 @@ const App = () => {
     setSelectedEntry(null);
   }
 
+  function handleAddButton() {
+    setIsAddOpen(true);
+  }
+
+  function handleCloseAdd() {
+    setIsAddOpen(false);
+  }
+
   return (
     <div className="min-h-screen bg-base-200">
-      <Header />
-      <main className="mx-auto max-w-6xl p-6">
-        <EntryList entries={entries} onSelect={handleSelectEntry} />
-      </main>
+      <Header onAddClick={handleAddButton} />
+      <div className="flex flex-col gap-6 p-6 lg:flex-row">
+        <aside className="w-full shrink-0 lg:w-72">{/* tu później szukaj i kalendarz */}</aside>
+        <main className="flex-1">
+          <EntryList entries={entries} onSelect={handleSelectEntry} />
+        </main>
+      </div>
       <ViewEntryModal entry={selectedEntry} onClose={handleCloseButton} />
+      <AddEntryModal isOpen={isAddOpen} onClose={handleCloseAdd} />
     </div>
   );
 };
