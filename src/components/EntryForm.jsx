@@ -1,17 +1,23 @@
 import { useState } from "react";
 
-function EntryForm() {
+function EntryForm({ onAdd, existingDates }) {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [content, setContent] = useState("");
+  const [error, setError] = useState("");
 
   function handleTitleChange(event) {
     setTitle(event.target.value);
   }
 
   function handleDateChange(event) {
-    setDate(event.target.value);
+    const newDate = event.target.value;
+    const year = newDate.split("-")[0];
+    if (year.length > 4) {
+      return;
+    }
+    setDate(newDate);
   }
 
   function handleImageUrlChange(event) {
@@ -24,8 +30,27 @@ function EntryForm() {
 
   function handleSubmit(event) {
     event.preventDefault();
+    setError("");
+    const fields = [title, date, imageUrl, content];
 
-    console.log({ title, date, imageUrl, content });
+    if (fields.some((field) => field.trim() === "")) {
+      setError("Please fill in all fields.");
+      return;
+    }
+
+    if (existingDates.includes(date)) {
+      setError("You already have an entry for this day. Come back tomorrow!");
+      return;
+    }
+
+    const newEntry = {
+      id: Date.now(),
+      title: title,
+      date: date,
+      imageUrl: imageUrl,
+      content: content,
+    };
+    onAdd(newEntry);
   }
 
   return (
@@ -49,7 +74,7 @@ function EntryForm() {
         <span className="text-sm font-semibold">Content</span>
         <textarea className="textarea h-32 w-full" value={content} onChange={handleContentChange} />
       </label>
-
+      {error !== "" && <p className="text-error">{error}</p>}
       <button type="submit" className="btn btn-primary">
         Save entry
       </button>
