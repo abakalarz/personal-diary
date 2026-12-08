@@ -35,11 +35,6 @@ function EntryForm({ onAdd, existingDates, initialDate }) {
       return;
     }
 
-    if (!(imageUrl.startsWith("http://") || imageUrl.startsWith("https://"))) {
-      setError("Please enter a valid image URL starting with http:// or https://");
-      return;
-    }
-
     if (existingDates.includes(formData.date)) {
       setError("You already have an entry for this day. Come back tomorrow!");
       return;
