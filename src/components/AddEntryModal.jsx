@@ -7,11 +7,12 @@ function AddEntryModal({ isOpen, onClose, onAdd, existingDates }) {
 
   return (
     <dialog className="modal modal-open">
-      <div className="modal-box w-11/12 max-w-lg">
-        <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" onClick={onClose}>
+      <div className="modal-box w-11/12 max-w-lg rounded-box border border-base-300 bg-base-100 p-6 md:p-8">
+        <button className="btn btn-sm btn-circle btn-ghost absolute right-3 top-3" onClick={onClose}>
           ✕
         </button>
-        <h2 className="mb-6 pr-8 text-2xl font-bold">New Entry</h2>
+        <h2 className="font-display text-3xl font-semibold">New Entry</h2>
+        <p className="mb-6 mt-1 text-sm text-base-content/60">Write down a thought, a memory or a moment.</p>
         <EntryForm onAdd={onAdd} existingDates={existingDates} />
       </div>
     </dialog>

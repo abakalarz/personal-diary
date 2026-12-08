@@ -1,2 +1,48 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "diary";
+  default: true;
+  prefersdark: true;
+  color-scheme: light;
+
+  --color-base-100: #fffdf9;
+  --color-base-200: #f7f1e8;
+  --color-base-300: #e8dccb;
+  --color-base-content: #3b2f2a;
+
+  --color-primary: #ae5742;
+  --color-primary-content: #fff8f3;
+  --color-secondary: #f0d9cf;
+  --color-secondary-content: #5a3a30;
+  --color-accent: #c9a27a;
+  --color-accent-content: #3b2f2a;
+  --color-neutral: #5a4a42;
+  --color-neutral-content: #fff8f3;
+
+  --color-info: #5b8fa8;
+  --color-info-content: #ffffff;
+  --color-success: #6b8f71;
+  --color-success-content: #ffffff;
+  --color-warning: #d9a441;
+  --color-warning-content: #3b2f2a;
+  --color-error: #b3433a;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.6rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}

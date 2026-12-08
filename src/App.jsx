@@ -50,14 +50,21 @@ function App() {
   return (
     <div className="min-h-screen bg-base-200">
       <Header onAddClick={handleAddButton} />
-      <div className="flex flex-col gap-6 p-6 lg:flex-row">
-        <aside className="w-full shrink-0 lg:w-72">
+
+      <div className="flex flex-col gap-8 p-6 lg:flex-row">
+        <aside className="flex w-full shrink-0 flex-col gap-6 border-b border-base-300 pb-8 lg:w-[22rem] lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
           <Calendar entries={entries} onSelect={handleSelectEntry} />
         </aside>
+
         <main className="flex-1">
+          <p className="mb-6 mt-1 text-sm text-base-content/60">
+            Your thoughts, memories and moments · {entries.length} {entries.length === 1 ? "entry" : "entries"}
+          </p>
+
           <EntryList entries={entries} onSelect={handleSelectEntry} />
         </main>
       </div>
+
       <ViewEntryModal entry={selectedEntry} onClose={handleCloseButton} onDelete={handleDelete} />
       <AddEntryModal isOpen={isAddOpen} onClose={handleCloseAdd} onAdd={handleNewEntry} existingDates={existingDates} />
     </div>

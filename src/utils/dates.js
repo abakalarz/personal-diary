@@ -1,7 +1,12 @@
+const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
 export function formatDate(date) {
-  // z '2026-12-06' robimy tablicę: ['2026', '12', '06']
-  const [year, month, day] = date.split("-");
-  return `${day}-${month}-${year}`;
+  const parts = date.split("-");
+  const year = parts[0];
+  const month = monthNames[Number(parts[1]) - 1];
+  const day = Number(parts[2]);
+
+  return day + " " + month + " " + year;
 }
 
 export function toDate(date) {
