@@ -34,6 +34,7 @@ function EntryForm({ onAdd, existingDates }) {
       setError("Please fill in all fields.");
       return;
     }
+
     if (!(imageUrl.startsWith("http://") || imageUrl.startsWith("https://"))) {
       setError("Please enter a valid image URL starting with http:// or https://");
       return;
@@ -56,30 +57,30 @@ function EntryForm({ onAdd, existingDates }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-semibold">Title</span>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <label className="flex flex-col gap-2">
+        <span className="text-xs font-semibold uppercase tracking-widest text-base-content/60">Title</span>
         <input type="text" name="title" className="input w-full" value={formData.title} onChange={handleChange} />
       </label>
 
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-semibold">Date</span>
+      <label className="flex flex-col gap-2">
+        <span className="text-xs font-semibold uppercase tracking-widest text-base-content/60">Date</span>
         <input type="date" name="date" className="input w-full" value={formData.date} onChange={handleDateChange} />
       </label>
 
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-semibold">Image URL</span>
+      <label className="flex flex-col gap-2">
+        <span className="text-xs font-semibold uppercase tracking-widest text-base-content/60">Image URL</span>
         <input type="text" name="imageUrl" className="input w-full" value={formData.imageUrl} onChange={handleChange} />
       </label>
 
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-semibold">Content</span>
+      <label className="flex flex-col gap-2">
+        <span className="text-xs font-semibold uppercase tracking-widest text-base-content/60">Content</span>
         <textarea name="content" className="textarea h-32 w-full" value={formData.content} onChange={handleChange} />
       </label>
 
-      {error !== "" && <p className="text-error">{error}</p>}
+      {error !== "" && <p className="rounded-lg bg-error/10 px-3 py-2 text-sm text-error">{error}</p>}
 
-      <button type="submit" className="btn btn-primary">
+      <button type="submit" className="btn btn-primary mt-1">
         Save entry
       </button>
     </form>
