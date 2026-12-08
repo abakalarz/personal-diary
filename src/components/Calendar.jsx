@@ -1,7 +1,7 @@
 import { DayPicker } from "react-day-picker";
 import { toDate, fromDate } from "../utils/dates";
 
-function Calendar({ entries, onSelect }) {
+function Calendar({ entries, onSelect, onAddForDate }) {
   const datesWithEntries = entries.map((entry) => {
     return toDate(entry.date);
   });
@@ -12,6 +12,8 @@ function Calendar({ entries, onSelect }) {
 
     if (foundEntry) {
       onSelect(foundEntry);
+    } else {
+      onAddForDate(clickedDate);
     }
   }
 

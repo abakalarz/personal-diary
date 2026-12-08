@@ -1,6 +1,6 @@
 import EntryForm from "./EntryForm";
 
-function AddEntryModal({ isOpen, onClose, onAdd, existingDates }) {
+function AddEntryModal({ isOpen, onClose, onAdd, existingDates, initialDate }) {
   if (isOpen === false) {
     return null;
   }
@@ -13,7 +13,7 @@ function AddEntryModal({ isOpen, onClose, onAdd, existingDates }) {
         </button>
         <h2 className="font-display text-3xl font-semibold">New Entry</h2>
         <p className="mb-6 mt-1 text-sm text-base-content/60">Write down a thought, a memory or a moment.</p>
-        <EntryForm onAdd={onAdd} existingDates={existingDates} />
+        <EntryForm onAdd={onAdd} existingDates={existingDates} initialDate={initialDate} />
       </div>
     </dialog>
   );

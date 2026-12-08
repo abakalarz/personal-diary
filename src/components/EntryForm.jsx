@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-function EntryForm({ onAdd, existingDates }) {
+function EntryForm({ onAdd, existingDates, initialDate }) {
   const [formData, setFormData] = useState({
     title: "",
-    date: "",
+    date: initialDate || "",
     imageUrl: "",
     content: "",
   });
