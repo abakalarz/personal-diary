@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import EntryList from "./components/EntryList";
 import ViewEntryModal from "./components/ViewEntryModal";
 import AddEntryModal from "./components/AddEntryModal";
+import Calendar from "./components/Calendar";
 
 function App() {
   const [entries, setEntries] = useState(loadEntries);
@@ -50,7 +51,9 @@ function App() {
     <div className="min-h-screen bg-base-200">
       <Header onAddClick={handleAddButton} />
       <div className="flex flex-col gap-6 p-6 lg:flex-row">
-        <aside className="w-full shrink-0 lg:w-72">{/* tu później szukaj i kalendarz */}</aside>
+        <aside className="w-full shrink-0 lg:w-72">
+          <Calendar entries={entries} onSelect={handleSelectEntry} />
+        </aside>
         <main className="flex-1">
           <EntryList entries={entries} onSelect={handleSelectEntry} />
         </main>
